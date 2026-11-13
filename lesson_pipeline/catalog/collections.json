@@ -1,5 +1,29 @@
 {
   "version": 1,
   "about": "Ordered sets of lessons, e.g. the moves taught from one video. Each id in lessonIds is a lesson; cover names the lesson whose thumbnail the set shows. See SPEC.md.",
-  "collections": []
+  "collections": [
+    {
+      "id": "beat-a-defender",
+      "title": "Beat a defender, step by step",
+      "subtitle": "Three test lessons from easy cuts to the roll-back hocus pocus.",
+      "role": "attack",
+      "lessonIds": [
+        "three-levels",
+        "chop-and-spin",
+        "hocus-pocus"
+      ],
+      "cover": "chop-and-spin"
+    },
+    {
+      "id": "skill-videos",
+      "title": "From one video",
+      "subtitle": "Lessons that each break down a whole skills clip.",
+      "role": "attack",
+      "lessonIds": [
+        "three-1v1-moves",
+        "skill-ladder"
+      ],
+      "cover": "skill-ladder"
+    }
+  ]
 }

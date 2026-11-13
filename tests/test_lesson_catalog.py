@@ -217,7 +217,7 @@ def test_grounded_teach_cannot_set_a_catalog():
 
 
 def test_catalog_command(tmp_path, capsys):
-    for lesson_id, catalog in (('chop', {**CHOP, 'counters': []}), ('jockey-inside', {**JOCKEY, 'counters': []}),
+    for lesson_id, catalog in (('chop', {**CHOP, 'counters': []}), ('cover-inside', {**JOCKEY, 'counters': []}),
                                ('old', None)):
         folder = tmp_path / f'Lesson-{lesson_id}.bundle'
         folder.mkdir()
