@@ -6,6 +6,8 @@ import pytest
 
 pytest.importorskip('jsonschema', reason='Install the lessons extra for structure checks')
 
+from lesson_pipeline import generation
+from lesson_pipeline.prompting import lesson_schema
 from lesson_pipeline.validate import validate_structure
 
 
@@ -85,3 +87,23 @@ def test_generated_shots_are_checked_without_an_external_cut_list(lesson):
     assert validate_structure(lesson, 3) == ([], [])
     lesson['shots'][1]['start'] = 1
     assert validate_structure(lesson, 3)[0]
+
+
+CATALOG = {'role': 'attack', 'moment': 'turn-away', 'level': 3, 'techniques': ['turn'], 'setup': ['solo']}
+
+
+def test_a_curated_catalog_block_is_checked(lesson):
+    lesson['catalog'] = dict(CATALOG)
+    assert validate_structure(lesson, 3) == ([], [])
+    lesson['catalog']['moment'] = 'tackle'
+    assert validate_structure(lesson, 3)[0] == ["catalog.moment: 'tackle' is a defend moment, not attack"]
+    lesson['catalog'] = {**CATALOG, 'techniques': ['unknown']}
+    assert validate_structure(lesson, 3)[0]
+
+
+def test_generated_lessons_never_keep_a_model_catalog(lesson):
+    from jsonschema import Draft202012Validator
+    lesson['catalog'] = {**CATALOG, 'moment': 'tackle'}
+    check = generation._baseline_check('baseline', {'duration': 3}, Draft202012Validator(lesson_schema()))
+    checked, errors = check(lesson)
+    assert errors == [] and 'catalog' not in checked

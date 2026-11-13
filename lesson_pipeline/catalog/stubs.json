@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "about": "Planned lessons the app shows as 'coming soon' so empty roles and shelves still show their shape. A stub has a catalog block like a lesson but no content and never opens. Remove a stub when its lesson ships. See SPEC.md.",
+  "stubs": []
+}

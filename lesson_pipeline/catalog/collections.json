@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "about": "Ordered sets of lessons, e.g. the moves taught from one video. Each id in lessonIds is a lesson; cover names the lesson whose thumbnail the set shows. See SPEC.md.",
+  "collections": []
+}

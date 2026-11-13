@@ -54,11 +54,21 @@ def video_metadata(work: Path) -> dict:
         raise PromptError('Could not inspect the video. Check the file and FFprobe installation.') from None
 
 
+def without_catalog(schema: dict) -> dict:
+    """The schema as a model sees it. Browsing categories (``catalog``) are curated after review,
+    never inferred from the video, so model-facing schemas leave them out."""
+    schema['properties'].pop('catalog', None)
+    for unused in ('catalog', 'slugs'):
+        schema['$defs'].pop(unused, None)
+    return schema
+
+
 def lesson_schema() -> dict:
     """Keep the Swift v1 shape, with numeric times and qualitative movement descriptions."""
     schema = json.loads((PACKAGE / 'schema' / 'lesson.schema.json').read_text())
     schema['$id'] = 'lesson.baseline.schema.json'
     schema['description'] = 'A video-grounded learning lesson with numeric video timestamps.'
+    schema = without_catalog(schema)
     definitions = schema['$defs']
     definitions.pop('placeholder', None)
     definitions['time'] = {'type': 'number', 'minimum': 0, 'description': 'Seconds from the video start.'}
@@ -70,8 +80,8 @@ def lesson_schema() -> dict:
 
 
 def authored_schema() -> dict:
-    """The lesson format as an author writes it: numeric times or lone measurement placeholders."""
-    return json.loads((PACKAGE / 'schema' / 'lesson.schema.json').read_text())
+    """The lesson format as the grounded model writes it: numeric times or lone measurement placeholders."""
+    return without_catalog(json.loads((PACKAGE / 'schema' / 'lesson.schema.json').read_text()))
 
 
 def make_prompt(work: Path, lesson_id: str, *, metadata=None) -> str:

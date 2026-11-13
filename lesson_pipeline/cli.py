@@ -10,6 +10,7 @@
   check      --work DIR [--lesson F]          mechanical schema/timestamp validation
   build      --work DIR [--lesson F] [--web OUT] [--app OUT]
   integrate  --work DIR --frontend REPO         build the app bundle and copy it into the app
+  catalog    --lessons DIR [--strict]           check Learn tab categories across lessons
 """
 from __future__ import annotations
 
@@ -22,7 +23,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from . import analysis, build, cuts, draft, env, evidence, generation, grounded, remote
+from . import analysis, build, cuts, draft, env, evidence, generation, grounded, remote, taxonomy
 from .authoring import load_lesson
 from .prompting import VIDEO_MIMES, PromptError, video_metadata, video_path
 from .validate import validate, validate_structure
@@ -104,6 +105,25 @@ def cmd_check(args) -> int:
     return 1 if errors else 0
 
 
+def cmd_catalog(args) -> int:
+    folder = Path(args.lessons).expanduser().resolve()
+    if not folder.is_dir():
+        sys.exit(f'No lessons folder at {folder}.')
+    lessons = taxonomy.library_catalogs(folder)
+    errors = taxonomy.check_taxonomy()
+    found, warnings = taxonomy.check_library(lessons, strict=args.strict)
+    errors += found
+    for e in errors:
+        print(f'ERROR   {e}')
+    for w in warnings:
+        print(f'warning {w}')
+    uncategorised = sorted(i for i, c in lessons.items() if c is None)
+    if uncategorised:
+        print(f'note    no catalog block (shown only under All lessons): {", ".join(uncategorised)}')
+    print(f'{len(lessons)} lesson(s), {len(errors)} error(s), {len(warnings)} warning(s)')
+    return 1 if errors else 0
+
+
 def _import_video(video, work):
     source, work = Path(video).expanduser().resolve(), Path(work).expanduser().resolve()
     if not source.is_file() or source.suffix.lower() not in VIDEO_MIMES:
@@ -159,6 +179,10 @@ def main(argv=None) -> int:
     r.add_argument('--reuse', help='an existing backend project id to reuse instead of uploading')
     r.add_argument('--id', help='lesson id (slug); defaults to the work folder name')
     r.add_argument('--title', help='working title for the draft')
+    c = sub.add_parser('catalog', help='check Learn tab categories across lessons')
+    c.add_argument('--lessons', required=True,
+                   help='folder of Lesson-<id>.bundle folders (e.g. the app\'s SampleData/Lessons) or lesson work folders')
+    c.add_argument('--strict', action='store_true', help='references to lessons that do not exist are errors')
     for name in ('analyze', 'evidence', 'draft', 'generate', 'check', 'build', 'integrate'):
         s = sub.add_parser(name)
         s.add_argument('--work', required=True)
@@ -204,6 +228,8 @@ def main(argv=None) -> int:
             sys.exit(f'generate: {e}')
     elif args.cmd == 'check':
         return cmd_check(args)
+    elif args.cmd == 'catalog':
+        return cmd_catalog(args)
     elif args.cmd == 'build':
         work = _work(args)
         lesson = _lesson(work, args)

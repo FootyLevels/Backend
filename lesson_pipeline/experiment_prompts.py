@@ -9,7 +9,7 @@ import json
 import re
 from pathlib import Path
 
-from .prompting import PACKAGE, PromptError
+from .prompting import PACKAGE, PromptError, without_catalog
 
 CONTEXTS = ('video', 'shots', 'reconstruction')
 
@@ -25,7 +25,7 @@ def _measurements(work: Path) -> str:
 
 def shared_schema() -> dict:
     """A fresh schema with the same Swift lesson shape for every experiment arm."""
-    schema = json.loads((PACKAGE / 'schema' / 'lesson.schema.json').read_text())
+    schema = without_catalog(json.loads((PACKAGE / 'schema' / 'lesson.schema.json').read_text()))
     schema['$id'] = 'lesson.experiment.schema.json'
     schema['description'] = ('A complete lesson for the context experiment. All timestamps are '
                              'numeric seconds in the supplied video; teaching explanations are qualitative.')

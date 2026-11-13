@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "about": "Categories for browsing lessons. List order is display order. `symbol` is an SF Symbol name. A lesson's `catalog` block names these ids; see SPEC.md.",
+  "roles": [
+    { "id": "attack", "label": "Attack", "symbol": "figure.soccer", "blurb": "Beat players, keep the ball and score." },
+    { "id": "defend", "label": "Defend", "symbol": "shield.lefthalf.filled", "blurb": "Read the attacker, stay on your feet and win it back." },
+    { "id": "keep", "label": "Keep", "symbol": "hand.raised.fill", "blurb": "Stop shots, win one-on-ones and start attacks." }
+  ],
+  "positions": [
+    { "id": "striker", "label": "Striker", "short": "ST" },
+    { "id": "winger", "label": "Winger", "short": "W" },
+    { "id": "attacking-mid", "label": "Attacking midfielder", "short": "AM" },
+    { "id": "central-mid", "label": "Central midfielder", "short": "CM" },
+    { "id": "defensive-mid", "label": "Defensive midfielder", "short": "DM" },
+    { "id": "full-back", "label": "Full-back", "short": "FB" },
+    { "id": "centre-back", "label": "Centre-back", "short": "CB" },
+    { "id": "goalkeeper", "label": "Goalkeeper", "short": "GK" }
+  ],
+  "moments": [
+    { "id": "beat-your-man", "role": "attack", "label": "Beat your man", "symbol": "arrow.triangle.branch", "blurb": "One-on-one moves to get past a defender." },
+    { "id": "turn-away", "role": "attack", "label": "Turn away from pressure", "symbol": "arrow.uturn.backward", "blurb": "Spin off a defender who is tight behind you." },
+    { "id": "first-touch", "role": "attack", "label": "Receive and first touch", "symbol": "scope", "blurb": "Control the ball into space as it arrives." },
+    { "id": "shield", "role": "attack", "label": "Shield and keep it", "symbol": "figure.stand", "blurb": "Use your body to keep the ball under pressure." },
+    { "id": "create-space", "role": "attack", "label": "Create space", "symbol": "arrow.left.and.right", "blurb": "Fakes and shifts that open a lane to pass or shoot." },
+    { "id": "finish", "role": "attack", "label": "Finish", "symbol": "soccerball", "blurb": "Shots and finishes in front of goal." },
+    { "id": "jockey", "role": "defend", "label": "Jockey and delay", "symbol": "figure.walk", "blurb": "Stay side-on, slow the attacker and show them away from goal." },
+    { "id": "tackle", "role": "defend", "label": "Tackle", "symbol": "bolt.fill", "blurb": "Time the challenge and come away with the ball." },
+    { "id": "intercept", "role": "defend", "label": "Intercept and read", "symbol": "eye", "blurb": "Read the pass or the move before it happens." },
+    { "id": "recover", "role": "defend", "label": "Recover and cover", "symbol": "arrow.counterclockwise", "blurb": "Get back goal-side when you've been beaten." },
+    { "id": "aerial", "role": "defend", "label": "Aerial duels", "symbol": "arrow.up.circle", "blurb": "Win headers and contest high balls." },
+    { "id": "shot-stopping", "role": "keep", "label": "Shot stopping", "symbol": "hand.raised", "blurb": "Set, read and save shots." },
+    { "id": "one-v-one", "role": "keep", "label": "One-on-one vs a striker", "symbol": "person.2", "blurb": "Close down, stay big and make the save." },
+    { "id": "crosses", "role": "keep", "label": "Crosses", "symbol": "arrow.down.right.circle", "blurb": "Come for, catch or punch high balls." },
+    { "id": "distribution", "role": "keep", "label": "Distribution", "symbol": "paperplane", "blurb": "Throws, kicks and passes to start the attack." }
+  ],
+  "techniques": [
+    { "id": "feint", "label": "Feint", "roles": ["attack"] },
+    { "id": "step-over", "label": "Step-over", "roles": ["attack"] },
+    { "id": "turn", "label": "Turn", "roles": ["attack"] },
+    { "id": "chop", "label": "Chop and cut", "roles": ["attack"] },
+    { "id": "drag", "label": "Drag and sole roll", "roles": ["attack"] },
+    { "id": "flick", "label": "Flick and lift", "roles": ["attack"] },
+    { "id": "nutmeg", "label": "Nutmeg", "roles": ["attack"] },
+    { "id": "ball-mastery", "label": "Ball mastery", "roles": ["attack", "keep"] },
+    { "id": "body-shape", "label": "Body shape", "roles": ["attack", "defend", "keep"] },
+    { "id": "footwork", "label": "Footwork", "roles": ["defend", "keep"] },
+    { "id": "block", "label": "Block", "roles": ["defend"] },
+    { "id": "poke-tackle", "label": "Poke tackle", "roles": ["defend"] },
+    { "id": "slide", "label": "Slide tackle", "roles": ["defend"] },
+    { "id": "heading", "label": "Heading", "roles": ["attack", "defend"] },
+    { "id": "handling", "label": "Handling", "roles": ["keep"] },
+    { "id": "diving", "label": "Diving", "roles": ["keep"] },
+    { "id": "kicking", "label": "Kicking", "roles": ["keep"] }
+  ],
+  "levels": [
+    { "value": 1, "label": "Foundation", "blurb": "First touches with the move, at walking pace." },
+    { "value": 2, "label": "Developing", "blurb": "The move at jogging pace against a cone." },
+    { "value": 3, "label": "Intermediate", "blurb": "At speed, against a passive partner." },
+    { "value": 4, "label": "Advanced", "blurb": "Against a live partner, chaining moves." },
+    { "value": 5, "label": "Elite", "blurb": "Match speed, under real pressure." }
+  ],
+  "setups": [
+    { "id": "solo", "label": "Solo", "symbol": "person" },
+    { "id": "wall", "label": "Wall", "symbol": "square.split.bottomrightquarter" },
+    { "id": "cones", "label": "Cones", "symbol": "cone" },
+    { "id": "partner", "label": "Partner", "symbol": "person.2" }
+  ],
+  "durations": [
+    { "id": "quick", "label": "Under 5 min", "maxMinutes": 4 },
+    { "id": "session", "label": "5–10 min", "minMinutes": 5, "maxMinutes": 10 },
+    { "id": "long", "label": "Over 10 min", "minMinutes": 11 }
+  ]
+}

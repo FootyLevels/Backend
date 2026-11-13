@@ -89,3 +89,28 @@ def test_bundle_needs_video_and_motion(tmp_path):
     (tmp_path / 'motion').mkdir()
     (tmp_path / 'motion' / 'sequence.json').write_text('{}')
     app_contract.check_bundle(tmp_path)
+
+
+CATALOG = {'role': 'attack', 'moment': 'beat-your-man', 'level': 2, 'positions': ['winger'],
+           'techniques': ['chop'], 'setup': ['solo'], 'minutes': 8, 'prerequisites': [], 'counters': [],
+           'featured': False}
+
+
+@pytest.mark.parametrize('name', NAMES)
+def test_shipped_examples_pass_with_a_catalog_block(name):
+    lesson, analysis = example(name)
+    lesson['catalog'] = dict(CATALOG)
+    app_contract.check(lesson, analysis, MESH)
+    lesson['catalog'] = {'role': 'keep', 'moment': 'shot-stopping', 'level': 1}    # only the required fields
+    app_contract.check(lesson, analysis, MESH)
+
+
+@pytest.mark.parametrize('change', [
+    {'role': None}, {'moment': 3}, {'level': '2'}, {'level': 2.5}, {'minutes': 'eight'},
+    {'featured': 'yes'}, {'setup': 'solo'}, {'counters': [1]},
+])
+def test_catalog_types_are_checked(change):
+    lesson, analysis = example('chop-and-spin')
+    lesson['catalog'] = {**CATALOG, **change}
+    with pytest.raises(app_contract.ContractError, match='catalog'):
+        app_contract.check(lesson, analysis, MESH)

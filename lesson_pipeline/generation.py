@@ -234,6 +234,8 @@ def _baseline_check(lesson_id, metadata, validator):
             return None, ['Return one lesson JSON object.']
         # The model cannot redirect output files or rename the operator's lesson.
         lesson.update(schemaVersion=1, id=lesson_id, folder=lesson_id, video='video.mp4')
+        # Nor place it in the Learn tab: categories are curated after review.
+        lesson.pop('catalog', None)
         errors = [f"schema {'.'.join(map(str, e.absolute_path))}: {e.message[:300]}"
                   for e in list(validator.iter_errors(lesson))[:20]]
         if errors:
