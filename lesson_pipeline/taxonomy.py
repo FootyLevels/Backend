@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 from functools import lru_cache
 from pathlib import Path
 
@@ -254,3 +255,16 @@ def library_catalogs(folder: Path) -> dict:
             raise ValueError(f'two lessons in {folder} have the id {lesson["id"]!r}')
         out[lesson['id']] = lesson.get('catalog')
     return out
+
+
+def sync_app(frontend: Path) -> Path:
+    """Copy the catalog files into the iOS app's ``SampleData/LessonCatalog.bundle``, which the
+    app reads at launch, so the app browses lessons by the same categories the pipeline checks."""
+    app_folder = Path(frontend) / 'FootyLevels-Frontend'
+    if not app_folder.is_dir():
+        raise ValueError(f'{frontend} is not the Frontend repository (no FootyLevels-Frontend folder)')
+    dest = app_folder / 'SampleData' / 'LessonCatalog.bundle'
+    dest.mkdir(parents=True, exist_ok=True)
+    for source in sorted(FOLDER.glob('*.json')):
+        shutil.copyfile(source, dest / source.name)
+    return dest

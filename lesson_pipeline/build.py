@@ -16,7 +16,7 @@ import json
 import shutil
 from pathlib import Path
 
-from . import app_contract
+from . import app_contract, taxonomy
 from .authoring import load_lesson
 from .measures import PLACEHOLDER, resolve_lesson
 from .validate import SLUG, validate, validate_structure
@@ -103,7 +103,8 @@ def build_app(work: Path, lesson_path: Path, out_root: Path, strict=True) -> Pat
 
 
 def integrate(bundle: Path, frontend: Path) -> Path:
-    """Copies an app bundle into the iOS project, replacing an older copy of the same lesson."""
+    """Copies an app bundle into the iOS project, replacing an older copy of the same lesson,
+    and brings the app's copy of the lesson catalog (taxonomy, collections, stubs) up to date."""
     app_folder = frontend / 'FootyLevels-Frontend'
     if not app_folder.is_dir():
         raise BuildError(f'{frontend} is not the Frontend repository (no FootyLevels-Frontend folder)')
@@ -114,4 +115,5 @@ def integrate(bundle: Path, frontend: Path) -> Path:
         shutil.rmtree(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copytree(bundle, dest)
+    taxonomy.sync_app(frontend)
     return dest

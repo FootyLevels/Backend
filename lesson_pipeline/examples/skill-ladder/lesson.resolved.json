@@ -1276,5 +1276,27 @@
     "tests": [
       "Whether a ladder of levels motivates learners more than separate lessons, and whether the levels feel right."
     ]
+  },
+  "catalog": {
+    "role": "attack",
+    "moment": "create-space",
+    "level": 4,
+    "positions": [
+      "winger",
+      "attacking-mid"
+    ],
+    "techniques": [
+      "drag",
+      "flick",
+      "step-over"
+    ],
+    "setup": [
+      "cones",
+      "partner"
+    ],
+    "minutes": 15,
+    "prerequisites": [
+      "hocus-pocus"
+    ]
   }
 }

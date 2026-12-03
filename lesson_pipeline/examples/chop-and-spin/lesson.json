@@ -756,5 +756,28 @@
     "tests": [
       "Whether learners prefer one lesson per move, or the short combined clip."
     ]
+  },
+  "catalog": {
+    "role": "attack",
+    "moment": "beat-your-man",
+    "level": 2,
+    "positions": [
+      "winger",
+      "attacking-mid"
+    ],
+    "techniques": [
+      "chop",
+      "turn",
+      "flick"
+    ],
+    "setup": [
+      "solo",
+      "partner"
+    ],
+    "minutes": 10,
+    "counters": [
+      "jockey-inside"
+    ],
+    "featured": true
   }
 }

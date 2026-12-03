@@ -317,6 +317,9 @@ def test_integrate_replaces_the_bundle_inside_the_app(work, tmp_path):
     bundle = build.build_app(work, work / 'lesson.json', tmp_path / 'app')
     dest = build.integrate(bundle, frontend)
     assert dest == frontend / 'FootyLevels-Frontend' / 'SampleData' / 'Lessons' / 'Lesson-hocus-pocus.bundle'
+    # The lesson keeps its Learn tab categories, and the app gets the catalog they refer to.
+    assert json.loads((dest / 'lesson.json').read_text())['catalog']['role'] == 'attack'
+    assert (frontend / 'FootyLevels-Frontend' / 'SampleData' / 'LessonCatalog.bundle' / 'taxonomy.json').is_file()
     (dest / 'stale.txt').write_text('old')
     build.integrate(bundle, frontend)
     assert not (dest / 'stale.txt').exists()
