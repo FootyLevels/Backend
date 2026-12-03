@@ -10,7 +10,8 @@
   check      --work DIR [--lesson F]          mechanical schema/timestamp validation
   build      --work DIR [--lesson F] [--web OUT] [--app OUT]
   integrate  --work DIR --frontend REPO         build the app bundle and copy it into the app
-  catalog    --lessons DIR [--strict]           check Learn tab categories across lessons
+  catalog    --lessons DIR [--strict] [--frontend REPO]
+                                                check Learn tab categories; --frontend copies them into the app
 """
 from __future__ import annotations
 
@@ -121,7 +122,11 @@ def cmd_catalog(args) -> int:
     if uncategorised:
         print(f'note    no catalog block (shown only under All lessons): {", ".join(uncategorised)}')
     print(f'{len(lessons)} lesson(s), {len(errors)} error(s), {len(warnings)} warning(s)')
-    return 1 if errors else 0
+    if errors:
+        return 1
+    if args.frontend:
+        print(f'catalog copied into the app: {taxonomy.sync_app(Path(args.frontend).expanduser().resolve())}')
+    return 0
 
 
 def _import_video(video, work):
@@ -183,6 +188,7 @@ def main(argv=None) -> int:
     c.add_argument('--lessons', required=True,
                    help='folder of Lesson-<id>.bundle folders (e.g. the app\'s SampleData/Lessons) or lesson work folders')
     c.add_argument('--strict', action='store_true', help='references to lessons that do not exist are errors')
+    c.add_argument('--frontend', help='Frontend repository to copy the checked catalog into (only when there are no errors)')
     for name in ('analyze', 'evidence', 'draft', 'generate', 'check', 'build', 'integrate'):
         s = sub.add_parser(name)
         s.add_argument('--work', required=True)

@@ -745,5 +745,24 @@
     "tests": [
       "Whether learners trust a lesson whose 3D is marked rough, or skip to the video."
     ]
+  },
+  "catalog": {
+    "role": "attack",
+    "moment": "beat-your-man",
+    "level": 2,
+    "positions": [
+      "winger",
+      "striker"
+    ],
+    "techniques": [
+      "chop",
+      "nutmeg",
+      "step-over"
+    ],
+    "setup": [
+      "cones",
+      "partner"
+    ],
+    "minutes": 10
   }
 }

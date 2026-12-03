@@ -759,5 +759,26 @@
     "tests": [
       "Whether descriptive names (“Feint and burst”) help or confuse learners who know the moves by other names."
     ]
+  },
+  "catalog": {
+    "role": "attack",
+    "moment": "turn-away",
+    "level": 3,
+    "positions": [
+      "striker",
+      "attacking-mid"
+    ],
+    "techniques": [
+      "turn",
+      "drag",
+      "feint"
+    ],
+    "setup": [
+      "partner"
+    ],
+    "minutes": 12,
+    "prerequisites": [
+      "chop-and-spin"
+    ]
   }
 }

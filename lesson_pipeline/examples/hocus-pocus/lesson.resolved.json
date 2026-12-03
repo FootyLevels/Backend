@@ -363,5 +363,23 @@
     "tests": [
       "Whether learners can pick out the three touches (roll, tap, flick) at full speed after the tutorial."
     ]
+  },
+  "catalog": {
+    "role": "attack",
+    "moment": "beat-your-man",
+    "level": 3,
+    "positions": [
+      "winger",
+      "attacking-mid"
+    ],
+    "techniques": [
+      "drag",
+      "flick"
+    ],
+    "setup": [
+      "solo",
+      "cones"
+    ],
+    "minutes": 8
   }
 }

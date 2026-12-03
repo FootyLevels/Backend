@@ -117,11 +117,15 @@ python -m lesson_pipeline integrate --work ~/lesson-work/elastico --frontend ../
 Frontend checkout. Build alone keeps output in the chosen folders. Swift/device acceptance is a
 separate check. Neither command adds a cloud lesson-generation route.
 
-To place lessons in the app's Learn tab, add a `catalog` block (SPEC.md, "Catalog"), then check
-the categories across every shipped lesson:
+To place lessons in the app's Learn tab, add a `catalog` block (SPEC.md, "Catalog") to the
+lesson's own `lesson.json`, never only to a built bundle: `build` copies it into the bundle, and
+`integrate` also copies `catalog/*.json` into the app's `SampleData/LessonCatalog.bundle`. Check the
+categories across every shipped lesson, and copy an edited taxonomy, collections or stubs into the
+app without rebuilding a lesson:
 
 ```bash
-python -m lesson_pipeline catalog --lessons ../Frontend/FootyLevels-Frontend/SampleData/Lessons --strict
+python -m lesson_pipeline catalog --lessons ../Frontend/FootyLevels-Frontend/SampleData/Lessons --strict \
+  --frontend ../Frontend
 ```
 
 ## Experiments and compatibility

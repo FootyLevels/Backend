@@ -29,8 +29,27 @@ def test_every_role_has_shelves_and_levels_run_one_to_five():
 
 
 def test_shipped_collections_and_stubs_check_against_the_examples():
-    lessons = {path.name: None for path in EXAMPLES.iterdir() if path.is_dir()}
-    assert taxonomy.check_library(lessons, strict=True) == ([], [])
+    assert taxonomy.check_library(taxonomy.library_catalogs(EXAMPLES), strict=True) == ([], [])
+
+
+def test_every_example_lesson_is_catalogued_and_keeps_it_when_resolved():
+    # The build writes the resolved lesson into the app bundle, so the block must survive it.
+    for folder in (path for path in EXAMPLES.iterdir() if path.is_dir()):
+        authored = json.loads((folder / 'lesson.json').read_text())
+        resolved = json.loads((folder / 'lesson.resolved.json').read_text())
+        assert authored.get('catalog'), f'{folder.name} has no catalog block'
+        assert taxonomy.check_catalog(authored['catalog'], authored['id']) == []
+        assert resolved['catalog'] == authored['catalog']
+
+
+def test_sync_app_copies_the_catalog_into_the_frontend(tmp_path):
+    with pytest.raises(ValueError):
+        taxonomy.sync_app(tmp_path)
+    (tmp_path / 'FootyLevels-Frontend').mkdir()
+    dest = taxonomy.sync_app(tmp_path)
+    assert dest == tmp_path / 'FootyLevels-Frontend' / 'SampleData' / 'LessonCatalog.bundle'
+    for name in ('taxonomy.json', 'collections.json', 'stubs.json'):
+        assert (dest / name).read_bytes() == (taxonomy.FOLDER / name).read_bytes()
 
 
 def test_schema_and_checker_agree_on_the_catalog_fields():
