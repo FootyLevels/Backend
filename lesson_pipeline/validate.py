@@ -10,6 +10,7 @@ import re
 from itertools import islice
 
 from .measures import PLACEHOLDER, Measures, PlaceholderError, resolve_lesson
+from .taxonomy import check_catalog
 
 SLUG = re.compile(r'^[a-z0-9][a-z0-9-]{0,40}$')
 VIEWS = {'video', 'side', 'behind', 'top'}
@@ -78,6 +79,8 @@ def validate_structure(lesson: dict, duration: float) -> tuple[list[str], list[s
     for field in ('id', 'folder'):
         if field in lesson and not SLUG.fullmatch(lesson[field]):
             errors.append(f'{field}: must be a lowercase slug.')
+    if 'catalog' in lesson:
+        errors.extend(check_catalog(lesson['catalog'], lesson.get('id')))
     previous_end = 0
     for shot in lesson['shots']:
         interval(shot['start'], shot['end'], 0, duration, 'camera shot', slack=.05)
@@ -184,6 +187,8 @@ def validate(lesson: dict, analysis: dict, strict: bool = False, hand_typed: boo
             err(f'"{k}" is required')
     if lesson.get('draft'):
         (err if strict else warn)('the lesson is still marked "draft": true')
+    if 'catalog' in lesson:
+        errors.extend(check_catalog(lesson['catalog'], lesson.get('id')))
     if not isinstance(lesson.get('shots'), list):
         err('"shots" is required (a list, which may be empty)')
     for s in lesson.get('shots') or []:

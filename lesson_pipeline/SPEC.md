@@ -67,7 +67,8 @@ videos without reviewing their contents. The key is never included in these file
   "shots": [{ "start": 0, "end": 4.43, "label": "Hook", "quality": "low" }],  // quality optional
   "skills": [ /* see below */ ],
   "notes": { "limits": [], "tests": [], "choices": [] },     // extra lines for the About section
-  "siblings": [{ "title": "…", "url": "…", "self": false }]  // optional links between web lessons
+  "siblings": [{ "title": "…", "url": "…", "self": false }], // optional links between web lessons
+  "catalog": { "role": "attack", "moment": "beat-your-man", "level": 2 }  // optional; see Catalog
 }
 ```
 
@@ -114,6 +115,47 @@ the clip the "Model" button loops; `rate` 0.25, 0.5 or 1.
 - `tap`: `{ type, from, target, label, rate, tolerance, title, prompt, explain }` — plays from `from`;
   the learner taps the button at `target` (± `tolerance` s).
 - `order`: `{ type, title, prompt, ids[], shuffled[] }` — `ids` are phase ids in the right order.
+
+## Catalog: where a lesson sits in the Learn tab
+
+A lesson teaches **one move or one defensive action**. The optional `catalog` block places it in
+the app's Learn tab. It is curated after review: model-facing schemas leave it out, and the
+generator drops any `catalog` a model returns. Every id comes from
+[`catalog/taxonomy.json`](catalog/taxonomy.json), which the app reads too. Its list order is
+display order, so a new category is a data change, not a code change.
+
+```jsonc
+"catalog": {
+  "role": "attack",                 // required: attack | defend | keep (the "Play as" switch)
+  "moment": "beat-your-man",        // required: game-moment shelf; must belong to the role
+  "level": 2,                       // required: 1 Foundation … 5 Elite
+  "positions": ["winger", "striker"],
+  "techniques": ["chop", "turn"],   // each must list the role in its taxonomy `roles`
+  "setup": ["solo", "partner"],     // what the drills need: solo | wall | cones | partner
+  "minutes": 8,                     // 1–120; the app buckets it into taxonomy `durations`
+  "prerequisites": ["over-fake"],   // lesson ids to learn first; orders the level path
+  "counters": ["jockey-inside"],    // lesson ids for another role that answer this one (Matchup)
+  "featured": false                 // candidate for its role's hero
+}
+```
+
+A lesson without the block still opens; the app lists it only under All lessons.
+
+| File | What |
+|---|---|
+| `catalog/taxonomy.json` | roles, positions, moments (each with a `role`), techniques (with `roles`), levels, setups, durations |
+| `catalog/collections.json` | `{id, title, role, lessonIds[], cover?}`: ordered sets, e.g. the moves taught from one video; `cover` is one of `lessonIds` |
+| `catalog/stubs.json` | `{id, title, subtitle?, catalog}`: planned lessons shown as "coming soon"; remove a stub when its lesson ships |
+
+`check` reports a block that names an unknown id, a moment or technique from another role, or a
+field that isn't listed above. The cross-lesson rules need every lesson at once, so they run with
+`catalog --lessons DIR` (a folder of `Lesson-<id>.bundle` or work folders):
+
+- **Unresolved references:** `prerequisites`, `counters` and collection members must be lessons. A
+  missing one is a warning (it may not be written yet) and an error with `--strict`.
+- **Prerequisite loops:** always an error.
+- **Counters:** must be a lesson for another role. One that isn't listed back in that lesson's
+  `counters` gets a warning.
 
 ## Placeholders: numbers come from the 3D
 

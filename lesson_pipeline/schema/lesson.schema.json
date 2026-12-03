@@ -45,12 +45,32 @@
         "properties": { "title": { "type": "string" }, "url": { "type": "string" }, "self": { "type": "boolean" } }
       }
     },
+    "catalog": { "$ref": "#/$defs/catalog" },
     "draft": { "type": "boolean", "description": "Set by the automatic draft; remove it when the lesson is finished." },
     "reviewNotes": { "$ref": "#/$defs/strings" }
   },
   "$defs": {
     "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,40}$" },
     "strings": { "type": "array", "items": { "type": "string" } },
+    "slugs": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/slug" } },
+    "catalog": {
+      "description": "Where the lesson sits in the Learn tab. Set by whoever curates the lesson, never by the model. Ids come from catalog/taxonomy.json; `python -m lesson_pipeline catalog` checks them across lessons.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "moment", "level"],
+      "properties": {
+        "role": { "type": "string", "description": "attack, defend or keep: the Play as switch." },
+        "moment": { "type": "string", "description": "The game moment shelf, and it must belong to the role." },
+        "level": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "positions": { "$ref": "#/$defs/slugs" },
+        "techniques": { "$ref": "#/$defs/slugs" },
+        "setup": { "$ref": "#/$defs/slugs", "description": "What the drills need: solo, wall, cones, partner." },
+        "minutes": { "type": "integer", "minimum": 1, "maximum": 120, "description": "A typical session with this lesson's drills." },
+        "prerequisites": { "$ref": "#/$defs/slugs", "description": "Lesson ids to learn first; orders the level path." },
+        "counters": { "$ref": "#/$defs/slugs", "description": "Lesson ids for another role that answer this move (Matchup)." },
+        "featured": { "type": "boolean", "description": "Candidate for the hero of its role." }
+      }
+    },
     "placeholder": { "type": "string", "pattern": "^\\{\\{\\s*[A-Za-z]+(\\s+[^{}\\s]+)*\\s*\\}\\}$" },
     "time": {
       "description": "Seconds into the video, or a lone placeholder such as {{firstTouch 4.9 5.2 ball}}.",

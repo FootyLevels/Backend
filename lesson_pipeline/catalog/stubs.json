@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "about": "Planned lessons the app shows as 'coming soon' so empty roles and shelves still show their shape. A stub has a catalog block like a lesson but no content and never opens. Remove a stub when its lesson ships. See SPEC.md.",
+  "stubs": [
+    {
+      "id": "jockey-inside",
+      "title": "Jockey the inside",
+      "subtitle": "Stay side-on and show the attacker away from goal.",
+      "catalog": {
+        "role": "defend",
+        "moment": "jockey",
+        "level": 1,
+        "positions": [
+          "full-back",
+          "centre-back"
+        ],
+        "techniques": [
+          "footwork",
+          "body-shape"
+        ],
+        "setup": [
+          "partner"
+        ],
+        "minutes": 8,
+        "counters": [
+          "chop-and-spin"
+        ]
+      }
+    },
+    {
+      "id": "poke-tackle",
+      "title": "Poke tackle",
+      "subtitle": "Wait for the heavy touch, then nick it away.",
+      "catalog": {
+        "role": "defend",
+        "moment": "tackle",
+        "level": 2,
+        "positions": [
+          "full-back",
+          "defensive-mid"
+        ],
+        "techniques": [
+          "poke-tackle"
+        ],
+        "setup": [
+          "partner"
+        ],
+        "minutes": 8
+      }
+    },
+    {
+      "id": "read-the-cut",
+      "title": "Read the cut-back",
+      "subtitle": "Spot the plant foot that gives the cut away.",
+      "catalog": {
+        "role": "defend",
+        "moment": "intercept",
+        "level": 3,
+        "positions": [
+          "centre-back",
+          "defensive-mid"
+        ],
+        "techniques": [
+          "body-shape"
+        ],
+        "setup": [
+          "partner"
+        ],
+        "minutes": 10,
+        "prerequisites": [
+          "jockey-inside"
+        ]
+      }
+    },
+    {
+      "id": "set-position",
+      "title": "Set position",
+      "subtitle": "Feet, hands and weight before every shot.",
+      "catalog": {
+        "role": "keep",
+        "moment": "shot-stopping",
+        "level": 1,
+        "positions": [
+          "goalkeeper"
+        ],
+        "techniques": [
+          "footwork",
+          "handling"
+        ],
+        "setup": [
+          "wall"
+        ],
+        "minutes": 6
+      }
+    },
+    {
+      "id": "smother-the-one-v-one",
+      "title": "Smother the one-on-one",
+      "subtitle": "Close the angle, stay big, go down late.",
+      "catalog": {
+        "role": "keep",
+        "moment": "one-v-one",
+        "level": 3,
+        "positions": [
+          "goalkeeper"
+        ],
+        "techniques": [
+          "diving",
+          "body-shape"
+        ],
+        "setup": [
+          "partner"
+        ],
+        "minutes": 10,
+        "prerequisites": [
+          "set-position"
+        ]
+      }
+    }
+  ]
+}

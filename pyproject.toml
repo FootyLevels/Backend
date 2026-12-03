@@ -39,7 +39,7 @@ include = ["footylevels*", "lesson_pipeline*"]
 namespaces = false
 
 [tool.setuptools.package-data]
-lesson_pipeline = ["*.md", "schema/*.json", "refs/*.json", "web/*.html", "examples/*.md", "examples/*/*.json"]
+lesson_pipeline = ["*.md", "schema/*.json", "catalog/*.json", "refs/*.json", "web/*.html", "examples/*.md", "examples/*/*.json"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

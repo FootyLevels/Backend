@@ -78,6 +78,19 @@ def _require(item, key, where):
     return item[key]
 
 
+def _decode_catalog(catalog):
+    """``LessonCatalog``: where the lesson sits in the Learn tab. The app reads unknown ids as
+    "not shown" rather than failing, so only the types are checked here (``taxonomy`` checks ids)."""
+    c = _object(catalog, 'catalog')
+    for key in ('role', 'moment'):
+        _string(_require(c, key, 'catalog'), f'catalog.{key}')
+    _integer(_require(c, 'level', 'catalog'), 'catalog.level')
+    _optional(c, 'minutes', _integer, 'catalog')
+    _optional(c, 'featured', _boolean, 'catalog')
+    for key in ('positions', 'techniques', 'setup', 'prerequisites', 'counters'):
+        _optional(c, key, _strings, 'catalog')
+
+
 def _decode_lesson(document):
     """Every field ``LessonDocument`` decodes, with its Swift type."""
     d = _object(document, 'lesson')
@@ -86,6 +99,8 @@ def _decode_lesson(document):
         _string(_require(d, key, 'lesson'), key)
     for key in ('accent', 'videoLabel'):
         _optional(d, key, _string, 'lesson')
+    if d.get('catalog') is not None:
+        _decode_catalog(d['catalog'])
     for i, shot in enumerate(_list(_require(d, 'shots', 'lesson'), 'shots')):
         where = f'shots[{i}]'
         shot = _object(shot, where)

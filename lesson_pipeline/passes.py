@@ -161,6 +161,7 @@ def fix_to_timeline(lesson: dict, lesson_id: str, timeline: list[dict]) -> list[
     """Pin what teach may not change: identity, skills, phase timing. Returns findings."""
     lesson.update(schemaVersion=1, id=lesson_id, folder=lesson_id, video='video.mp4')
     lesson.pop('draft', None)
+    lesson.pop('catalog', None)                     # curated after review, never by the model
     errors = []
     skills = lesson.get('skills')
     if not isinstance(skills, list) or [s.get('id') if isinstance(s, dict) else None for s in skills] != [m['id'] for m in timeline]:
