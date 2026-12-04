@@ -45,6 +45,30 @@ def test_install_idempotent_private_units(tmp_path):
     assert all(path.stat().st_mode & 0o777 == 0o600 for path in paths)
 
 
+FULL = "GPU-bf91a965-c736-7317-95ff-469e3d182eeb"
+IDLE = "GPU-a71e950a-8f48-6b2d-2568-d3f5f6d2eb3e"
+
+
+@pytest.mark.parametrize("output, chosen", [
+    # Another user's job fills the old GPU; an idle one is chosen instead.
+    (f"{FULL}, 2784\nGPU-0b5f027f-944a-b1e5-2c63-e4dc2c55a6d1, 9579\n{IDLE}, 81140\n", IDLE),
+    (f"{FULL}, 81140\n{IDLE}, 2000\n", FULL),
+    # Nothing has room: keep the known GPU rather than an unknown one.
+    (f"{IDLE}, 3000\n", FULL),
+    ("", FULL),
+    ("not a gpu, 81140\n", FULL),
+    ("garbage", FULL),
+])
+def test_model_starts_on_the_gpu_with_room(output, chosen):
+    assert services.choose_gpu(lambda: output) == chosen
+
+
+def test_unreadable_nvidia_smi_keeps_the_known_gpu():
+    def broken():
+        raise OSError("nvidia-smi missing")
+    assert services.choose_gpu(broken) == FULL
+
+
 @pytest.mark.parametrize("name", services.SERVICES)
 def test_launch_environment_never_inherits_credentials(tmp_path, monkeypatch, name):
     monkeypatch.setenv("SUPABASE_SECRET_KEY", "secret-sentinel")
@@ -60,6 +84,7 @@ def test_launch_environment_never_inherits_credentials(tmp_path, monkeypatch, na
     assert "--no-fork" in command and "--nonblock" in command
     if name == "model":
         assert env["PORT"] == "8013" and env["FOOTYLEVELS_RUNTIME_REVISION"] == "4017f11"
+        assert env["FOOTYLEVELS_GPU_UUID"].startswith("GPU-")
     elif name == "api":
         assert "dev" in command and "8010" in command
     else:

@@ -12,8 +12,31 @@ import sys
 import urllib.request
 
 MARKER = "# Managed by FootyLevels infra/dgx/services.py\n"
+# The A100 the model used before it chose for itself; still the fallback.
 GPU = "GPU-bf91a965-c736-7317-95ff-469e3d182eeb"
+# Body reconstruction needs room for its activations beside the resident weights.
+MIN_FREE_MIB = 24 * 1024
 SERVICES = ("model", "api", "tunnel")
+
+
+def choose_gpu(query=None):
+    """The GPU with the most free memory when the model starts. This is a shared machine:
+    a GPU that was free at setup can later be filled by another user's job, leaving too
+    little room for inference. Falls back to `GPU` when nothing has `MIN_FREE_MIB` free or
+    nvidia-smi can't be read."""
+    try:
+        output = (query or (lambda: subprocess.run(
+            ["nvidia-smi", "--query-gpu=uuid,memory.free", "--format=csv,noheader,nounits"],
+            capture_output=True, text=True, timeout=15, check=True).stdout))()
+        free = []
+        for line in output.strip().splitlines():
+            uuid, mib = (part.strip() for part in line.split(","))
+            if re.fullmatch(r"GPU-[0-9a-f-]{36}", uuid):
+                free.append((int(mib), uuid))
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return GPU
+    best = max(free, default=None)
+    return best[1] if best and best[0] >= MIN_FREE_MIB else GPU
 
 
 def units():
@@ -100,7 +123,7 @@ def launch_command(home, name):
         release = (base / "runtime/current").resolve(strict=True)
         if not re.fullmatch(r"[0-9a-f]{7,40}", release.name):
             raise RuntimeError("Model release must be a commit")
-        env.update(PORT="8013", FOOTYLEVELS_GPU_UUID=GPU,
+        env.update(PORT="8013", FOOTYLEVELS_GPU_UUID=choose_gpu(),
                    FOOTYLEVELS_RUNTIME_REVISION=release.name)
         command = ["bash", str(release / "infra/dgx/start_runtime.sh")]
     elif name == "api":
