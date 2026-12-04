@@ -46,7 +46,8 @@ def health():
         stream.settimeout(10);stream.connect(str(base/'model-bridge/inference.sock'))
         send(stream,{'op':'health'});return receive(stream)
 def quiet():
-    return health()['activeRequests']==0 and all(not any(p.is_dir() for p in (base/name/'dev').iterdir())
+    # A job works in a temporary folder; lesson-cache is the GPU worker's permanent cache.
+    return health()['activeRequests']==0 and all(not any(p.is_dir() and p.name!='lesson-cache' for p in (base/name/'dev').iterdir())
         for name in ['media-worker','reconstruction-worker'])
 deadline=time.monotonic()+250
 while not quiet() and time.monotonic()<deadline:time.sleep(.5)
