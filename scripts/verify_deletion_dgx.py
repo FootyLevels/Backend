@@ -71,7 +71,8 @@ def main():
             # only this fixture's source/output deadlines, wait for owned writers.
             base=Path.home()/'.local/share/footylevels'
             deadline=time.monotonic()+180
-            def quiet():return all(not any(p.is_dir() for p in (base/n/'dev').iterdir()) for n in ['media-worker','reconstruction-worker'])
+            # A job works in a temporary folder; lesson-cache is the GPU worker's permanent cache.
+            def quiet():return all(not any(p.is_dir() and p.name!='lesson-cache' for p in (base/n/'dev').iterdir()) for n in ['media-worker','reconstruction-worker'])
             while not quiet() and time.monotonic()<deadline:time.sleep(1)
             assert quiet()
             old=utc_now()-timedelta(days=4)
