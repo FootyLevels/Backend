@@ -192,6 +192,23 @@ foot, 1 = over the right), `left`/`right` foot positions, `leftSole`/`rightSole`
 `ballTrusted`) and `events` (`touches`, `plants`). Positions are metres, Y up, pitch at y = 0,
 per-shot origin, relative to the filming camera.
 
+### Ball and foot clean-up (`refine.py`)
+
+`analyze` finishes by cleaning what one camera gets wrong; `refine --folder DIR` does the same to an
+existing analysis folder or app bundle, in place, once (`analysis.json` gains `refined`):
+
+- **Ball:** frames that imply more than 30 m/s are dropped, as are runs of up to five frames cut off
+  by such jumps. Gaps of up to 0.3 s inside a shot are filled on a straight path (on the turf when
+  both ends are), and the track is lightly smoothed. The ball's centre never goes below its radius.
+  A shot that loses more than 30% of its ball frames gets `ballTrusted: false` and no ball. Shots
+  record `ballRejected` and `ballFilled`.
+- **Feet:** during each plant the whole body is shifted so the planted foot stays where it landed
+  and its sole is on the turf, at most 25 cm sideways and 15 cm up or down. The shift eases out over
+  four frames, and no part of the body is left below the turf. `com`, `left`, `right`, the soles
+  and `comDropCm` move with the body.
+- Touches and foot-ball gaps keep their full-mesh measurements, except at frames whose ball was
+  dropped.
+
 ## Outputs
 
 **Web lesson** (`build --web OUT`): `OUT/<folder>/index.html` and `data/` with `lesson.json`

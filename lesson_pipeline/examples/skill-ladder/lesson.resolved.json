@@ -97,7 +97,7 @@
           "key": 0.7,
           "cue": "Stop the ball as the defender steps in.",
           "video": "He arrives at the ball and stops it under his foot.",
-          "shows": "He comes in low, up to about 14 cm below standing height, as the defender closes.",
+          "shows": "He comes in low, up to about 13 cm below standing height, as the defender closes.",
           "conf": "low",
           "why": "Night, moving camera.",
           "ov": {
@@ -154,7 +154,7 @@
           "key": 2.5,
           "cue": "Accelerate past.",
           "video": "He’s past the defender’s lunge.",
-          "shows": "He drops about 30 cm into the sprint.",
+          "shows": "He drops about 24 cm into the sprint.",
           "conf": "low",
           "why": "Fast and blurred.",
           "ov": {
@@ -881,7 +881,7 @@
           "key": 11.3,
           "cue": "Cut past their side.",
           "video": "He cuts past the defender.",
-          "shows": "4 touches as he cuts; body about 16 cm lower.",
+          "shows": "4 touches as he cuts; body about 15 cm lower.",
           "conf": "low",
           "why": "Fast and close to the defender.",
           "ov": {
@@ -900,7 +900,7 @@
           "key": 11.9,
           "cue": "Accelerate away.",
           "video": "He’s away from the defender.",
-          "shows": "He drops about 27 cm into the sprint.",
+          "shows": "He drops about 25 cm into the sprint.",
           "conf": "low",
           "why": "Fast running.",
           "ov": {
