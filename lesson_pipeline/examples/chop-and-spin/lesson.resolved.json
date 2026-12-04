@@ -118,7 +118,7 @@
           "key": 5.5,
           "cue": "Follow the ball round; keep your body between it and the defender.",
           "video": "His body comes round with the ball and the defender is left on the wrong side.",
-          "shows": "His standing foot is planted around 5.30 s as the body turns over it, about 19 cm lower than standing.",
+          "shows": "His standing foot is planted around 5.30 s as the body turns over it, about 18 cm lower than standing.",
           "conf": "medium",
           "why": "Weight and plant are inferred from the 3D feet.",
           "ov": {
@@ -601,7 +601,7 @@
           "key": 2.3,
           "cue": "Lift it over just as they commit.",
           "video": "The ball rises over the defender as he arrives.",
-          "shows": "His body drops about 24 cm as he lifts, and the 3D marks the ball as in the air from about 2.3 s.",
+          "shows": "His body drops about 22 cm as he lifts, and the 3D marks the ball as in the air from about 2.3 s.",
           "conf": "low",
           "why": "Ball height in the air is the least reliable reading.",
           "ov": {

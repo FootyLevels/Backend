@@ -98,7 +98,7 @@
           "key": 1.47,
           "cue": "Take it across the defender with a long stride.",
           "video": "He takes the ball and drags it across in front of the defender with a long stride.",
-          "shows": "The ball foot comes into contact at about 1.08 s and his body drops about 23 cm into the stride.",
+          "shows": "The ball foot comes into contact at about 1.08 s and his body drops about 22 cm into the stride.",
           "conf": "medium",
           "why": "Fast movement; touches are counted within a few centimetres.",
           "ov": {
@@ -117,7 +117,7 @@
           "key": 1.87,
           "cue": "Turn back round the ball; keep your body in the way.",
           "video": "He spins back round the ball and briefly faces the camera, ball shielded from the defender.",
-          "shows": "3 touches as he comes round, the foot within about 1 cm of the ball, body still about 17 cm low.",
+          "shows": "3 touches as he comes round, the foot within about 1 cm of the ball, body still about 19 cm low.",
           "conf": "medium",
           "why": "The ball is close to both feet here; which foot touches is the 3D’s best guess.",
           "ov": {
@@ -320,7 +320,7 @@
           "key": 3.3,
           "cue": "Ball between your feet; make them wait.",
           "video": "He stands facing the defender with the ball between his feet.",
-          "shows": "His feet are planted at 3.05 s and his body is upright: about 1 cm lower at most.",
+          "shows": "His feet are planted at 3.05 s and his body is upright: about 2 cm lower at most.",
           "conf": "high",
           "why": "Slow and clearly visible.",
           "ov": {
@@ -378,7 +378,7 @@
           "key": 4.45,
           "cue": "Push it ahead and sprint.",
           "video": "He pushes the ball ahead and sprints past the defender.",
-          "shows": "He drops about 19 cm into the first sprint steps; the ball runs more than a metre ahead.",
+          "shows": "He drops about 20 cm into the first sprint steps; the ball runs more than a metre ahead.",
           "conf": "low",
           "why": "Running away from the camera; depth is rough.",
           "ov": {
@@ -563,7 +563,7 @@
           "key": 6.1,
           "cue": "Run across the defender; make them follow.",
           "video": "He dribbles across the defender’s front, side-on to them.",
-          "shows": "His body sits about 26 cm lower than standing as he carries the ball across.",
+          "shows": "His body sits about 25 cm lower than standing as he carries the ball across.",
           "conf": "medium",
           "why": "Clear view; the camera pans with him.",
           "ov": {

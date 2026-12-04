@@ -20,6 +20,8 @@ from pathlib import Path
 
 import numpy as np
 
+from . import refine
+
 CHUNK = 60
 BALL_R = 0.11
 REFS = Path(__file__).resolve().parent / 'refs'
@@ -370,6 +372,14 @@ def analyze(project_dir: Path, out_dir: Path, extra_cuts=(), parts=(), log=print
         'frames': [{'index': i, 'time': i / fps, 'shot': int(shot[i]), 'valid': bool(valid[i]),
                     'ball': analysis['frames']['ball'][i]} for i in range(N)],
     }, separators=(',', ':')))
+
+    # Clean the ball track and the feet's contact with the turf (refine.py).
+    refined = refine.refine_folder(out_dir) or {}
+    analysis = json.loads((out_dir / 'analysis.json').read_text())
+    touches = analysis['events']['touches']
+    log(f"  refined: {refined.get('ballFramesRejected', 0)} ball frames dropped, "
+        f"{refined.get('ballFramesFilled', 0)} filled, feet corrected up to {refined.get('maxFootCorrectionCm', 0)} cm")
+    shots_out = analysis['shots']
 
     summary = {'frames': N, 'fps': fps, 'valid': int(valid.sum()), 'ballFrames': analysis['ballFrames'],
                'touches': len(touches), 'plants': len(plants),

@@ -98,7 +98,7 @@
           "key": 1.3,
           "cue": "Slow down; ball between your feet.",
           "video": "He slows right in front of the defender.",
-          "shows": "His body drops about 19 cm as he slows.",
+          "shows": "His body drops about 17 cm as he slows.",
           "conf": "medium",
           "why": "Lowering is measured from the body centre.",
           "ov": {
@@ -117,7 +117,7 @@
           "key": 1.7,
           "cue": "Sharp touch past their side.",
           "video": "He cuts the ball past the defender’s side.",
-          "shows": "A touch at about 1.70 s, body about 35 cm low.",
+          "shows": "A touch at about 1.70 s, body about 26 cm low.",
           "conf": "medium",
           "why": "Fast; the defender partly blocks the view.",
           "ov": {
@@ -333,7 +333,7 @@
           "key": 5.3,
           "cue": "Step side to side; make them shift.",
           "video": "Quick side-to-side steps make the defender shift his feet.",
-          "shows": "His body drops about 34 cm through the feints.",
+          "shows": "His body drops about 35 cm through the feints.",
           "conf": "medium",
           "why": "Lowering measured from the body centre.",
           "ov": {

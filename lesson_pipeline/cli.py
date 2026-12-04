@@ -10,6 +10,7 @@
   check      --work DIR [--lesson F]          mechanical schema/timestamp validation
   build      --work DIR [--lesson F] [--web OUT] [--app OUT]
   integrate  --work DIR --frontend REPO         build the app bundle and copy it into the app
+  refine     --folder DIR                       clean an analysis folder's or app bundle's ball and foot contact
   catalog    --lessons DIR [--strict] [--frontend REPO]
                                                 check Learn tab categories; --frontend copies them into the app
 """
@@ -24,7 +25,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from . import analysis, build, cuts, draft, env, evidence, generation, grounded, remote, taxonomy
+from . import analysis, build, cuts, draft, env, evidence, generation, grounded, refine, remote, taxonomy
 from .authoring import load_lesson
 from .prompting import VIDEO_MIMES, PromptError, video_metadata, video_path
 from .validate import validate, validate_structure
@@ -184,6 +185,9 @@ def main(argv=None) -> int:
     r.add_argument('--reuse', help='an existing backend project id to reuse instead of uploading')
     r.add_argument('--id', help='lesson id (slug); defaults to the work folder name')
     r.add_argument('--title', help='working title for the draft')
+    rf = sub.add_parser('refine', help="clean the ball track and the feet's contact with the turf")
+    rf.add_argument('--folder', required=True, nargs='+',
+                    help='analysis folders (WORK/analysis) or Lesson-<id>.bundle folders, changed in place')
     c = sub.add_parser('catalog', help='check Learn tab categories across lessons')
     c.add_argument('--lessons', required=True,
                    help='folder of Lesson-<id>.bundle folders (e.g. the app\'s SampleData/Lessons) or lesson work folders')
@@ -236,6 +240,10 @@ def main(argv=None) -> int:
         return cmd_check(args)
     elif args.cmd == 'catalog':
         return cmd_catalog(args)
+    elif args.cmd == 'refine':
+        for folder in args.folder:
+            result = refine.refine_folder(Path(folder).expanduser())
+            print(f'{folder}: ' + ('already refined' if result is None else json.dumps(result)))
     elif args.cmd == 'build':
         work = _work(args)
         lesson = _lesson(work, args)

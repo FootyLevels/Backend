@@ -106,7 +106,7 @@
           "key": 4.2,
           "cue": "Sole on top of the ball; roll it back under you.",
           "video": "The sole of the ball foot sits on top of the ball and draws it back towards him.",
-          "shows": "The ball foot stays in touching distance of the ball while the body drops about 15 cm. His weight sits almost entirely over the standing foot.",
+          "shows": "The ball foot stays in touching distance of the ball while the body drops about 14 cm. His weight sits almost entirely over the standing foot.",
           "conf": "medium",
           "why": "Weight is inferred from where the body sits between the feet.",
           "ov": {
@@ -125,7 +125,7 @@
           "key": 4.9,
           "cue": "Inside of the same foot: tap it across to your standing foot.",
           "video": "Small taps with the inside of the ball foot move the ball across towards the standing foot.",
-          "shows": "3 small touches by the ball foot in under a second, with the body held about 15 cm lower than standing. The standing foot doesn’t move.",
+          "shows": "3 small touches by the ball foot in under a second, with the body held about 16 cm lower than standing. The standing foot doesn’t move.",
           "conf": "medium",
           "why": "Single-camera ball depth: touches are counted when the foot comes within a few centimetres.",
           "ov": {
@@ -184,7 +184,7 @@
           "key": 8.07,
           "cue": "The same pattern at speed, seen from the side.",
           "video": "From the side you can see how low he gets as the ball foot goes behind the standing leg.",
-          "shows": "He gets about 21 cm lower than standing here, lower than in the tutorial, and his body turns about 77° as he takes it away.",
+          "shows": "He gets about 19 cm lower than standing here, lower than in the tutorial, and his body turns about 77° as he takes it away.",
           "conf": "medium",
           "why": "Fast movement; the body turns away from the camera.",
           "ov": {
