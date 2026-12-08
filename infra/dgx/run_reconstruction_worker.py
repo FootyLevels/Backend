@@ -48,6 +48,9 @@ def main():
     root = Path.home() / ".local/share/footylevels/reconstruction-worker" / args.environment
     root.mkdir(parents=True, exist_ok=True, mode=0o700)
     root.chmod(0o700)
+    # The model bridge only accepts inputs under its resolved, symlink-free staging root.
+    # On hosts where ~/.local links to another disk, an unresolved path is refused.
+    root = root.resolve()
     stop = threading.Event()
     for sig in (signal.SIGTERM, signal.SIGINT):
         signal.signal(sig, lambda *_: stop.set())
