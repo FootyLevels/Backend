@@ -84,6 +84,9 @@ def motion(directory, socket_path, ffmpeg):
         '-hide_banner', '-loglevel', 'error', '-nostdin', '-y', '-threads', '2',
         '-protocol_whitelist', 'file,pipe', '-i', str(source), '-map', '0:v:0', '-an',
         '-vf', f'trim=start_frame={segment.start_frame}:end_frame={segment.end_frame},setpts=PTS-STARTPTS',
+        # Constant 30 fps output gives every frame a duration. Without it the MP4 edit
+        # list drops the last frame and the bridge refuses the clip's frame count.
+        '-fps_mode', 'cfr', '-r', '30',
         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p',
         '-threads', '2', '-map_metadata', '-1', '-movflags', '+faststart', str(clip)],
         check=True, timeout=90, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
